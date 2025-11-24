@@ -1,0 +1,208 @@
+.circleFancy {
+    width: 350px;
+    height: 350px;
+
+    min-width: 300px;
+    min-height: 300px;
+    margin: 30px;
+    border-radius: 50%;
+    background-color: #f0f0f0; 
+    border: 5px solid #3498db;
+    box-shadow: 
+        0 0 10px rgba(52, 152, 219, 0.7),
+        inset 0 0 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2em;
+    color: #333;
+}
+
+.circleFancy:hover {
+    border-color: #e74c3c;
+    box-shadow: 
+        0 0 15px rgba(231, 76, 60, 0.9),
+        inset 0 0 15px rgba(0, 0, 0, 0.2);
+    transform: scale(1.05);
+    transition: all 0.3s ease-in-out;
+}
+
+.circleSimple {
+    width: 250px; 
+    height: 250px;
+    border-radius: 50%;
+    background-color: white;
+
+    box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.temperatureDisplayWrapper {
+    display: flex;
+    flex-direction: column; 
+    align-items: center;    
+    justify-content: center;
+    margin-top: 5px;
+    margin-left:5px;
+}
+
+.heatingStatus{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: -10px;
+    margin-left: 0px;
+    font-size: 1.25em;
+}
+/* 1. Define the keyframes for the blinking effect */
+@keyframes blinker {
+  /* At 50% of the animation cycle, the text should be invisible */
+  50% {
+    opacity: 0;
+  }
+}
+
+/* 2. Apply the animation to the element */
+.blinking-text {
+  /* Name | Duration | Timing Function | Iteration Count */
+  animation: blinker 3s linear infinite;
+}
+
+.heatingOn{
+    color:#e74c3c;
+    font-weight: bold;
+}
+
+.heatingOff{
+    color:#3498db;
+    font-weight: bold;
+}
+
+.temperatureDisplay {
+    display: flex;
+    flex-direction: column;
+    line-height: 1; 
+    margin-right: 7px;
+}
+
+.temperatureValuesColumn {
+    display: flex;
+    flex-direction: row; 
+    align-items: center;    
+}
+
+.temperatureDisplayBoundary {
+    display: flex;
+    flex-direction: column;
+    font-weight: bold;
+    color: #9c9d9e;
+    font-size: 1.5em
+}
+
+.temperatureDisplayBoundary::before {
+    content: "▶";
+    color: #3498db; 
+    position: absolute; 
+    left: -15px;      
+    opacity: 0;       
+    transition: opacity 0.2s ease-in-out; 
+}
+
+.temperatureDisplayBoundary:focus-within::before {
+    opacity: 1;
+}
+
+.temperatureValue {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #333;
+    margin-right: 10px;
+    padding: 0;
+}
+
+.temperatureValueLower {
+    font-size: 1.5em;
+    font-weight: bold;
+    margin-right: 10px;
+    padding: 0;
+    color:#3498db;
+}
+
+.temperatureValueHigher {
+    font-size: 1.5em;
+    font-weight: bold;
+    margin-right: 10px;
+    padding: 0;
+    color:#e74c3c
+}
+
+.temperatureUnit {
+    font-size: 1.2em;
+    color: #000000;
+    font-weight: bold;
+    /* position: static; */
+    margin: 0;
+    padding: 0;
+}
+
+.thermostatWrapper {
+    position: relative; 
+    grid-row: 2/3;
+    justify-self: center;
+    margin: 30px;
+    align-self: center;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+
+
+.saveButton {
+    position: relative; 
+    right: 0%; 
+    top: 50%;
+    background-color: transparent; 
+    border: none;                  
+    padding: 0;
+    width: 0;
+    height: 0;
+    
+    border-top: 50px solid transparent; 
+    border-bottom: 50px solid transparent; 
+    border-left: 70px solid #3498db; 
+    transition: all 0.3s ease-in-out; 
+    box-shadow: none; 
+    cursor: pointer;
+    filter: drop-shadow(2px 2px 5px rgba(0, 0, 0, 0.5)); 
+    border-top-right-radius: 80px; 
+    border-bottom-right-radius: 80px;
+    
+    box-shadow: none; 
+    cursor: pointer;
+}
+
+.saveButton:hover {
+    opacity: 0.8;
+    transform: scale(1.05);
+    border-left-color: #e74c3c;
+    
+    filter: 
+        drop-shadow(0 0 10px #e74c3c)
+        drop-shadow(2px 2px 5px rgba(0, 0, 0, 0.5));
+}
+
+.saveButtonText {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-170%, -50%); 
+    color: white; 
+    font-weight: bold;
+    font-size: 1em;
+}

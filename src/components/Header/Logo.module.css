@@ -1,0 +1,8 @@
+.logo {
+    width: 491px;
+    height: 150px;
+
+
+    border-radius: 6px;
+    grid-column: 2/3;
+}

@@ -1,0 +1,30 @@
+.inputStyle {
+    /* Resetează stilurile implicite ale browserului pentru input */
+    -webkit-appearance: none; /* Pentru WebKit (Chrome, Safari) */
+    -moz-appearance: none;    /* Pentru Firefox */
+    appearance: none;         /* Proprietate standard */
+
+    border: none;             /* Fără chenar */
+    background: transparent;  /* Fundal transparent */
+    padding: 0;               /* Fără padding intern */
+    margin: 0;                /* Fără margini */
+    /*outline: none;            /* Fără chenar de focus (îl vom adăuga noi mai subtil) */
+    box-shadow: none;         /* Fără umbre */
+    text-align: center;       /* Centrează textul în input */
+
+    /* Moștenește stilurile de font de la părintele .temperatureDisplayBoundary */
+    font-size: inherit;
+    font-family: inherit;
+    color: inherit;
+    font-weight: inherit; /* Moștenește bold-ul de la .temperatureDisplayBoundary */
+    line-height: inherit;
+
+    /* Asigură că input-ul are o lățime suficientă pentru numere */
+    /* Lățimea se ajustează la conținut */
+    display: inline-block; /* Pentru a se comporta ca un element inline de text */
+    min-width: 20px; /* Ajustează după nevoie, în funcție de numărul de cifre așteptat */
+    width: fit-content();
+    max-width: 80px;
+    /* Asigură că textul nu este selectat accidental de cursorul mouse-ului ca un bloc */
+    cursor: text;
+}

@@ -1,0 +1,12 @@
+.titleContainer {
+
+    grid-column: 2/3;
+}
+
+.title {
+    /* Optional: Remove default margin from h1 */
+text-align: center;
+    
+    margin: 0; /* Ensures no default margin interference */
+    font-size: 1rem;
+}
